@@ -1,0 +1,53 @@
+@use '../../assets/styles/variables';
+@use '../../assets/styles/mixins';
+
+.footer {
+    background: variables.$color-gray-100;
+    color: variables.$color-white;
+    padding: 2rem 1rem;
+
+    @include mixins.respond('lg') {
+        padding: 2rem 0;
+    }
+
+    &__content {
+        width: 100%;
+        max-width: variables.breakpoint('xl');
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+
+        @include mixins.respond('lg') {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        }
+    }
+
+    &__logo {
+        height: 1.5rem;
+        margin-bottom: 1rem;
+
+        @include mixins.respond('lg') {
+            height: 3rem;
+            margin-bottom: 0;
+        }
+    }
+
+    &__copy {
+        font: variables.$font-family-poppins;
+        font-weight: 400;
+        color: variables.$color-white;
+        text-align: center;
+        padding-top: 2rem;
+        border-top: solid 1px variables.$color-gray-80;
+        margin-top: 1rem;
+
+        @include mixins.respond('lg') {
+            padding-top: 0;
+            border-top: none;
+            margin-top: 0;
+            text-align: right;
+        }
+    }
+}

@@ -1,0 +1,30 @@
+@use '../../assets/styles/variables';
+
+.step {
+    display: flex;
+    gap: 1rem;
+    cursor: pointer;
+
+    &__circle {
+        display: inline-block;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 50%;
+        border: solid 1px variables.$color-neutral-600;
+        color: variables.$color-neutral-600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+
+        &--active {
+            background-color: variables.$color-primary;
+            border: solid 1px variables.$color-primary;
+            color: variables.$color-white;
+        }
+    }
+
+    &__label {
+        vertical-align: middle;
+    }
+}

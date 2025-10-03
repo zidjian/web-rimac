@@ -1,0 +1,50 @@
+@use '../../assets/styles/variables';
+@use '../../assets/styles/mixins';
+
+.header {
+    padding: 1rem;
+    width: 100%;
+    max-width: variables.breakpoint('xl');
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: variables.$color-gray-100;
+
+    @include mixins.respond('lg') {
+        padding: 1rem 0;
+    }
+
+    &__logo {
+        height: 3rem;
+        width: auto;
+    }
+
+    &__contact {
+        display: flex;
+        align-items: center;
+
+        &-text {
+            display: none;
+
+            @include mixins.respond('lg') {
+                display: block;
+                margin-right: 0.5rem;
+                padding: 1rem 0;
+            }
+        }
+
+        &-phone {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        &-icon {
+            font-size: 2rem;
+        }
+    }
+}

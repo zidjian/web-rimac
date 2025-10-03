@@ -1,0 +1,24 @@
+@use '../../assets/styles/variables';
+@use '../../assets/styles/mixins';
+
+.plans {
+    width: 100%;
+    max-width: variables.breakpoint('lg');
+    margin: 0 auto;
+    padding: 1rem;
+
+    @include mixins.respond('lg') {
+        padding: 2rem 0 8rem 0;
+    }
+
+    &__container {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        flex-wrap: wrap;
+
+        @include mixins.respond('lg') {
+            gap: 3rem;
+        }
+    }
+}

@@ -1,0 +1,93 @@
+@use "../../assets/styles/variables";
+
+.checkbox {
+    position: relative;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+
+    &__wrapper {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+    }
+
+    &__field {
+        appearance: none;
+        width: 1.25rem;
+        height: 1.25rem;
+        border-radius: 0.25rem;
+        background: variables.$color-black;
+        cursor: pointer;
+        position: relative;
+        transition: all 0.2s;
+        flex-shrink: 0;
+
+        &:hover {
+            border-color: variables.$color-primary;
+        }
+
+        &:focus {
+            outline: none;
+            border-color: variables.$color-primary;
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
+
+        &:checked {
+
+            &::after {
+                content: '';
+                position: absolute;
+                left: 50%;
+                top: 40%;
+                transform: translate(-50%, -50%) rotate(45deg);
+                width: 0.3rem;
+                height: 0.6rem;
+                border: solid variables.$color-white;
+                border-width: 0 2px 2px 0;
+            }
+        }
+
+        &--error {
+            border-color: variables.$color-danger;
+
+            &:hover,
+            &:focus {
+                border-color: variables.$color-danger;
+            }
+
+            &:checked {
+                background: variables.$color-danger;
+                border-color: variables.$color-danger;
+            }
+        }
+    }
+
+    &__label {
+        color: variables.$color-gray-100;
+        font-size: 1rem;
+        cursor: pointer;
+        user-select: none;
+        line-height: 1.5;
+    }
+
+    &__helper-text {
+        color: variables.$color-gray-60;
+        font-size: 0.75rem;
+        margin-top: 0.3rem;
+        margin-left: 2rem;
+        min-height: 1rem;
+        transition: color 0.2s;
+
+        &--error {
+            color: variables.$color-danger;
+        }
+    }
+}
+
+.checkbox--error {
+    .checkbox__label {
+        color: variables.$color-danger;
+    }
+}

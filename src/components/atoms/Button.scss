@@ -1,0 +1,15 @@
+@use "../../assets/styles/variables";
+
+.btn {
+    font-family: 'Poppins', sans-serif;
+    line-height: 24px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    padding: 20px 40px;
+    border-radius: 40px;
+    background-color: variables.$color-black;
+    font-size: 1.2rem;
+    color: variables.$color-white;
+    cursor: pointer;
+}

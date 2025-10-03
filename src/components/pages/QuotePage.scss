@@ -1,0 +1,95 @@
+@use '../../assets/styles/variables';
+@use '../../assets/styles/mixins';
+
+.quote {
+    width: 100%;
+    max-width: variables.breakpoint('xl');
+    margin: 0 auto;
+    padding: 1rem;
+
+    @include mixins.respond('lg') {
+        padding: 2rem 0 8rem 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+    }
+
+    &__accent {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        align-items: center;
+
+        @include mixins.respond('lg') {
+            display: block;
+        }
+
+        & > .header {
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: .5rem;
+
+            @include mixins.respond('lg') {
+                display: none;
+            }
+        }
+    }
+
+    &__image {
+        width: 100%;
+        height: auto;
+        margin-bottom: 2rem;
+
+        @include mixins.respond('lg') {
+            margin-bottom: 0;
+        }
+    }
+
+    &__content {
+        border-top: solid 1px variables.$color-gray-700;
+        padding-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        @include mixins.respond('lg') {
+            border-top: none;
+            justify-content: center;
+            height: 100%;
+            display: block;
+            padding: 0 8rem 0 0;
+        }
+
+        & > .header {
+            display: none;
+
+            @include mixins.respond('lg') {
+                display: block;
+            }
+        }
+    }
+
+    &__description {
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+}
+
+.header {
+    &__title {
+        line-height: 1;
+    }
+
+    @include mixins.respond('lg') {
+        &__title {
+            margin-top: 1rem;
+            font-size: 2.5rem;
+        }
+    }
+}
+
+.combine {
+    display: flex;
+    flex-direction: row;
+}

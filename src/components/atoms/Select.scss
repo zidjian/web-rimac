@@ -1,0 +1,78 @@
+@use "../../assets/styles/variables";
+
+.select {
+    position: relative;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+
+    &__container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        order: 2;
+    }
+    &__field {
+        background: variables.$color-gray-10;
+        border: 1.5px solid variables.$color-gray-60;
+        padding: 0.85rem 2.5rem 0.85rem 1rem;
+        width: 100%;
+        font-size: 1rem;
+        outline: none;
+        min-height: 3rem;
+        height: 3rem;
+        border-radius: .5rem;
+        transition: border-color 0.2s;
+        box-sizing: border-box;
+        order: 1;
+        appearance: none;
+        cursor: pointer;
+
+        &:focus {
+            border-color: variables.$color-primary;
+        }
+
+        &--error {
+            border-color: variables.$color-danger;
+        }
+
+        &--left {
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+
+        &--right {
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+    }
+
+    &__icon {
+        position: absolute;
+        right: 0.85rem;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+        color: variables.$color-gray-60;
+        transition: transform 0.2s;
+        z-index: 1;
+    }
+
+    // Rota el icono cuando está en focus
+    &__field:focus ~ &__icon {
+        transform: translateY(-50%) rotate(180deg);
+    }
+
+    &__helper-text {
+        color: variables.$color-gray-60;
+        font-size: 0.75rem;
+        margin-top: 0.3rem;
+        margin-left: 0.8rem;
+        min-height: 1rem;
+        transition: color 0.2s;
+        order: 3;
+
+        &--error {
+            color: variables.$color-danger;
+        }
+    }
+}

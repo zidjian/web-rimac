@@ -1,0 +1,8 @@
+@use 'variables';
+@use 'sass:map';
+
+@mixin respond($breakpoint) {
+    @media (min-width: map.get(variables.$breakpoints, $breakpoint)) {
+        @content;
+    }
+}

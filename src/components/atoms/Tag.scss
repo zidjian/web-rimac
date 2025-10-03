@@ -1,0 +1,10 @@
+@use "../../assets/styles/variables";
+
+.tag {
+    background: linear-gradient(to right, #00F4E2, #00FF7F);
+    font-size: .8rem;
+    color: variables.$color-gray-100;
+    padding: .5rem 1rem;
+    border-radius: .5rem;
+    font-weight: 700;
+}

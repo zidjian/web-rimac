@@ -1,0 +1,99 @@
+@use '../../assets/styles/variables';
+@use '../../assets/styles/mixins';
+
+.main {
+    width: 100%;
+    max-width: variables.breakpoint('sm');
+    margin: 0 auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+
+    @include mixins.respond('lg') {
+        padding: 2rem 0 8rem 0;
+        gap: 4rem;
+    }
+
+    &__header > h2 {
+        font-family: variables.$font-family-lato;
+        font-size: 3rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 0.5rem;
+    }
+
+    &__header > p {
+        font-size: 1.6rem;
+        font-weight: 400;
+        text-align: center;
+    }
+}
+
+.target {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+
+    @include mixins.respond('lg') {
+        gap: 4rem;
+    }
+
+    &__card {
+        background-color: variables.$color-white;
+        border: 3px solid variables.$color-white;
+        border-radius: 1rem;
+        padding: 2rem 1.5rem;
+        width: 100%;
+        max-width: 20rem;
+        text-align: left;
+        box-shadow: 0 1px 2rem #aeacf359;
+        transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease;
+        cursor: pointer;
+        position: relative;
+
+        &:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        &--selected {
+            border: 3px solid variables.$color-gray-100;
+        }
+
+        h3 {
+            font-family: variables.$font-family-lato;
+            font-size: 1.4rem;
+            font-weight: 900;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            font-family: variables.$font-family-lato;
+            font-size: 0.8rem;
+            color: variables.$color-neutral-700;
+            line-height: 1.5;
+        }
+    }
+
+    &__checkbox {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        width: 2rem;
+        height: 2rem;
+        border: 2px solid variables.$color-gray-400;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+
+        &--selected {
+            background-color: #43b748;
+            border-color: #43b748;
+        }
+    }
+}
